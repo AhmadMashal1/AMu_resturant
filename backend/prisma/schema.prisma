@@ -1,0 +1,23 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model MenuItem {
+  id          String   @id @default(cuid())
+  category    String
+  name        String
+  description String
+  price       Decimal  @db.Decimal(10, 2)
+  imageTag    String?  @map("image_tag")
+  imageUrl    String?  @map("image_url")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@unique([category, name], name: "category_name")
+  @@index([category])
+  @@map("menu_items")
+}
