@@ -507,11 +507,11 @@ const menuData = {
     // }
 
     {
-      "name" : "Doogh",
+      "name" : "Afghan Doogh",
       "description" : "",
-      "price" : "",
-      "image_tag" : "",
-      "imageUrl" : ""
+      "price" : 5.49,
+      "image_tag" : "Doogh",
+      "imageUrl" : "https://res.cloudinary.com/g2pl0dnt/image/upload/v1789408630/Doogh.png"
     },
   ]
 };
