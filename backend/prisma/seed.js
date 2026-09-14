@@ -12,6 +12,7 @@ const items = Object.entries(menuData).flatMap(([category, categoryItems]) =>
     name: item.name,
     description: item.description || "",
     price: item.price,
+    priceOptions: item.priceOptions || undefined,
     imageTag: item.image_tag || null,
     imageUrl: item.imageUrl || null,
   })),

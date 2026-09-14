@@ -50,6 +50,8 @@ function OrnamentDivider() {
 }
 
 function MenuCard({ item, index }) {
+  const hasPriceOptions = Array.isArray(item.priceOptions) && item.priceOptions.length > 0
+
   return (
     <article
       className="menu-card rounded-2xl overflow-hidden"
@@ -80,9 +82,20 @@ function MenuCard({ item, index }) {
           </p>
         )}
         <div className="mt-4 pt-4" style={{ borderTop: '1px solid var(--border)' }}>
-          <span className="price-tag text-lg">
-            {item.price > 0 ? `$${item.price.toFixed(2)}` : 'Price coming soon'}
-          </span>
+          {hasPriceOptions ? (
+            <dl className="space-y-2">
+              {item.priceOptions.map((option) => (
+                <div key={option.label} className="flex items-baseline justify-between gap-4">
+                  <dt className="text-sm" style={{ color: 'var(--cream-dim)' }}>{option.label}</dt>
+                  <dd className="price-tag text-lg">${Number(option.price).toFixed(2)}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : (
+            <span className="price-tag text-lg">
+              {item.price > 0 ? `$${item.price.toFixed(2)}` : 'Price coming soon'}
+            </span>
+          )}
         </div>
       </div>
     </article>

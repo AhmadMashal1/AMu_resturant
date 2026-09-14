@@ -33,6 +33,7 @@ app.get('/api/menu', async (req, res, next) => {
     res.json(menuItems.map((item) => ({
       ...item,
       price: Number(item.price),
+      priceOptions: item.priceOptions ?? [],
     })));
   } catch (error) {
     next(error);
