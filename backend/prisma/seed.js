@@ -18,7 +18,26 @@ const items = Object.entries(menuData).flatMap(([category, categoryItems]) =>
   })),
 );
 
+// Remove dishes that were retired in the current menu revision.
+const retiredItems = [
+  { category: "Beverages", name: "Doogh" },
+  { category: "Main Dishes", name: "BBQ Roasted Lamb Leg" },
+  { category: "Lamb BBQ Plates", name: "Rack of Lamb" },
+  { category: "Lamb BBQ Plates", name: "Lamb Ribs Kebab" },
+  { category: "Karahis", name: "Chicken Karahi (Boneless)" },
+  { category: "Salads", name: "Arabic Salad" },
+  { category: "Desserts", name: "Ice Creams" },
+  { category: "Desserts", name: "Dessert Cups" },
+  { category: "Desserts", name: "Chocolate Strawberry Cups" },
+  { category: "Desserts", name: "Pastries" },
+  { category: "Beverages", name: "Apple Juice" },
+];
+
 async function main() {
+  await prisma.menuItem.deleteMany({
+    where: { OR: retiredItems },
+  });
+
   for (const item of items) {
     await prisma.menuItem.upsert({
       where: {

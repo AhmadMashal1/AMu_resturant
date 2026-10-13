@@ -51,26 +51,23 @@ function OrnamentDivider() {
 
 function MenuCard({ item, index }) {
   const hasPriceOptions = Array.isArray(item.priceOptions) && item.priceOptions.length > 0
+  const hasImage = Boolean(item.imageUrl)
 
   return (
     <article
       className="menu-card rounded-2xl overflow-hidden"
       style={{ animation: `scaleIn 0.4s ease ${index * 45}ms both` }}
     >
-      <div className="aspect-[16/9] overflow-hidden" style={{ background: 'var(--surface)' }}>
-        {item.imageUrl ? (
+      {hasImage && (
+        <div className="aspect-[16/9] overflow-hidden" style={{ background: 'var(--surface)' }}>
           <img
             src={item.imageUrl}
             alt={item.name}
             className="w-full h-full object-cover"
             loading="lazy"
           />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center text-xs tracking-widest uppercase" style={{ color: 'var(--cream-dim)' }}>
-            Image coming soon
-          </div>
-        )}
-      </div>
+        </div>
+      )}
 
       <div className="p-5">
         <h4 className="text-lg font-semibold mb-2" style={{ fontFamily: 'Playfair Display', color: 'var(--cream)' }}>
